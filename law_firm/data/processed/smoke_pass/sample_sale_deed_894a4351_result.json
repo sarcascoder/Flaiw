@@ -1,0 +1,24 @@
+{
+  "file_id": "sample_sale_deed_894a4351",
+  "text": "",
+  "confidence": 0.0,
+  "engine": "tesseract",
+  "processing_time": null,
+  "document_metadata": {
+    "file_id": "sample_sale_deed_894a4351",
+    "original_filename": "sample_sale_deed.txt",
+    "file_path": "data/storage/raw/2025/10/08/sample_sale_deed_894a4351",
+    "file_size": 333,
+    "mime_type": "text/plain",
+    "file_hash": "894a43517ce842ac5d8e3fd6e8858e3f5d59448a4e2a29ea55fe0be874d7e887",
+    "upload_timestamp": "2025-10-08T17:37:17.725682",
+    "tenant": null,
+    "state": null,
+    "document_type": "sale_deed",
+    "pages": 1,
+    "language": null
+  },
+  "extracted_fields": {},
+  "extraction_confidence": 0.8,
+  "ocr_text_path": "ocr_text/sample_sale_deed_894a4351.txt"
+}

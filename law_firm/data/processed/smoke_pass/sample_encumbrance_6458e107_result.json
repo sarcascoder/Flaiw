@@ -1,0 +1,24 @@
+{
+  "file_id": "sample_encumbrance_6458e107",
+  "text": "",
+  "confidence": 0.0,
+  "engine": "tesseract",
+  "processing_time": null,
+  "document_metadata": {
+    "file_id": "sample_encumbrance_6458e107",
+    "original_filename": "sample_encumbrance.txt",
+    "file_path": "data/storage/raw/2025/10/08/sample_encumbrance_6458e107",
+    "file_size": 358,
+    "mime_type": "text/plain",
+    "file_hash": "6458e107285daf678aa587b3d722b2ee7257ba60bd12b5b63e03341095219724",
+    "upload_timestamp": "2025-10-08T17:37:17.725145",
+    "tenant": null,
+    "state": null,
+    "document_type": "encumbrance_certificate",
+    "pages": 1,
+    "language": null
+  },
+  "extracted_fields": {},
+  "extraction_confidence": 0.8,
+  "ocr_text_path": "ocr_text/sample_encumbrance_6458e107.txt"
+}

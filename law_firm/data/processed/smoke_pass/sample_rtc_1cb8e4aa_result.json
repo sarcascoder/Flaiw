@@ -1,0 +1,24 @@
+{
+  "file_id": "sample_rtc_1cb8e4aa",
+  "text": "",
+  "confidence": 0.0,
+  "engine": "tesseract",
+  "processing_time": null,
+  "document_metadata": {
+    "file_id": "sample_rtc_1cb8e4aa",
+    "original_filename": "sample_rtc.txt",
+    "file_path": "data/storage/raw/2025/10/08/sample_rtc_1cb8e4aa",
+    "file_size": 237,
+    "mime_type": "text/plain",
+    "file_hash": "1cb8e4aa2e992a3ed0f67c33cb2350d0f48547e1942c83bd9078e660f6d5ae81",
+    "upload_timestamp": "2025-10-08T17:37:17.725434",
+    "tenant": null,
+    "state": null,
+    "document_type": "rtc",
+    "pages": 1,
+    "language": null
+  },
+  "extracted_fields": {},
+  "extraction_confidence": 0.8,
+  "ocr_text_path": "ocr_text/sample_rtc_1cb8e4aa.txt"
+}

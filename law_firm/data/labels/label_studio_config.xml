@@ -1,0 +1,163 @@
+<View>
+  <Header value="Legal Document Field Extraction"/>
+  
+  <!-- Document Image Display -->
+  <Image name="image" value="$image" zoom="true" zoomBy="1.5" 
+         maxWidth="800px" showMousePos="true"/>
+  
+  <!-- Extracted Text Display -->
+  <Text name="text" value="$text" showLineNumbers="true" 
+        granularity="word" highlightColor="#ff0000"/>
+  
+  <!-- Document Metadata -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 20px; border-radius: 5px;">
+    <Header value="Document Information"/>
+    
+    <Taxonomy name="document_type" toName="text" required="true">
+      <Choice value="sale_deed" hint="Property sale document"/>
+      <Choice value="rtc" hint="Record of Rights in Land"/>
+      <Choice value="encumbrance_certificate" hint="Property transaction history"/>
+      <Choice value="survey_settlement" hint="Land survey document"/>
+      <Choice value="other" hint="Other legal document"/>
+    </Taxonomy>
+    
+    <Taxonomy name="state" toName="text">
+      <Choice value="maharashtra"/>
+      <Choice value="karnataka"/>
+      <Choice value="tamil_nadu"/>
+      <Choice value="gujarat"/>
+      <Choice value="uttar_pradesh"/>
+      <Choice value="other"/>
+    </Taxonomy>
+    
+    <Taxonomy name="language" toName="text">
+      <Choice value="english"/>
+      <Choice value="hindi"/>
+      <Choice value="marathi"/>
+      <Choice value="kannada"/>
+      <Choice value="tamil"/>
+      <Choice value="gujarati"/>
+      <Choice value="mixed"/>
+    </Taxonomy>
+  </View>
+
+  <!-- Sale Deed Fields -->
+  <View visibleWhen="choice-selected" whenTagName="document_type" whenChoiceValue="sale_deed"
+        style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 20px; border-radius: 5px;">
+    <Header value="Sale Deed Fields"/>
+    
+    <Labels name="sale_deed_fields" toName="text" choice="multiple">
+      <Label value="seller_name" background="red" hint="Person/entity selling property"/>
+      <Label value="buyer_name" background="blue" hint="Person/entity buying property"/>
+      <Label value="property_address" background="green" hint="Complete property address"/>
+      <Label value="survey_number" background="orange" hint="Government survey number"/>
+      <Label value="sale_amount" background="purple" hint="Transaction amount"/>
+      <Label value="registration_date" background="yellow" hint="Date of registration"/>
+      <Label value="document_number" background="pink" hint="Official document number"/>
+      <Label value="stamp_duty" background="cyan" hint="Stamp duty amount"/>
+      <Label value="registration_fee" background="lime" hint="Registration fee"/>
+      <Label value="witness_1" background="brown" hint="First witness name"/>
+      <Label value="witness_2" background="gray" hint="Second witness name"/>
+    </Labels>
+  </View>
+
+  <!-- RTC Fields -->
+  <View visibleWhen="choice-selected" whenTagName="document_type" whenChoiceValue="rtc"
+        style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 20px; border-radius: 5px;">
+    <Header value="RTC (Record of Rights) Fields"/>
+    
+    <Labels name="rtc_fields" toName="text" choice="multiple">
+      <Label value="survey_number" background="red" hint="Survey number"/>
+      <Label value="sub_division" background="blue" hint="Sub-division if any"/>
+      <Label value="owner_name" background="green" hint="Current property owner"/>
+      <Label value="father_husband_name" background="orange" hint="Father's/husband's name"/>
+      <Label value="area" background="purple" hint="Area measurement"/>
+      <Label value="classification" background="yellow" hint="Land classification"/>
+      <Label value="village" background="pink" hint="Village name"/>
+      <Label value="taluka" background="cyan" hint="Taluka/block name"/>
+      <Label value="district" background="lime" hint="District name"/>
+      <Label value="revenue_survey_number" background="brown" hint="Revenue survey number"/>
+    </Labels>
+  </View>
+
+  <!-- Encumbrance Certificate Fields -->
+  <View visibleWhen="choice-selected" whenTagName="document_type" whenChoiceValue="encumbrance_certificate"
+        style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 20px; border-radius: 5px;">
+    <Header value="Encumbrance Certificate Fields"/>
+    
+    <Labels name="encumbrance_fields" toName="text" choice="multiple">
+      <Label value="property_details" background="red" hint="Property description"/>
+      <Label value="period_from" background="blue" hint="Start date of period"/>
+      <Label value="period_to" background="green" hint="End date of period"/>
+      <Label value="transactions" background="orange" hint="Property transactions list"/>
+      <Label value="issuing_office" background="purple" hint="Issuing office"/>
+      <Label value="certificate_number" background="yellow" hint="Certificate number"/>
+      <Label value="application_number" background="pink" hint="Application number"/>
+      <Label value="issue_date" background="cyan" hint="Certificate issue date"/>
+    </Labels>
+  </View>
+
+  <!-- Document Quality Assessment -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 20px; border-radius: 5px;">
+    <Header value="Document Quality Assessment"/>
+    
+    <Rating name="text_clarity" toName="text" maxRating="5" 
+            icon="star" size="medium" required="true"
+            hint="How clear and readable is the text? (1=Very Poor, 5=Excellent)"/>
+    
+    <Rating name="image_quality" toName="image" maxRating="5" 
+            icon="star" size="medium" required="true"
+            hint="Overall image quality (1=Very Poor, 5=Excellent)"/>
+    
+    <Choices name="ocr_confidence" toName="text" choice="single" required="true">
+      <Choice value="high" hint="Text is very clear, OCR should work well"/>
+      <Choice value="medium" hint="Some unclear areas, OCR may have errors"/>
+      <Choice value="low" hint="Significant quality issues, OCR likely poor"/>
+    </Choices>
+  </View>
+
+  <!-- Tamper Detection -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 20px; border-radius: 5px;">
+    <Header value="Authenticity Assessment"/>
+    
+    <Choices name="document_authenticity" toName="image" choice="single" required="true">
+      <Choice value="authentic" hint="Document appears genuine"/>
+      <Choice value="suspicious" hint="Some suspicious elements"/>
+      <Choice value="tampered" hint="Clear signs of tampering"/>
+    </Choices>
+    
+    <Choices name="tamper_indicators" toName="image" choice="multiple" 
+             visibleWhen="choice-selected" whenTagName="document_authenticity" 
+             whenChoiceValue="suspicious,tampered">
+      <Choice value="signature_inconsistency" hint="Signature looks forged/modified"/>
+      <Choice value="text_modification" hint="Text appears altered"/>
+      <Choice value="stamp_issues" hint="Official stamps look suspicious"/>
+      <Choice value="font_inconsistency" hint="Different fonts used suspiciously"/>
+      <Choice value="alignment_issues" hint="Text alignment problems"/>
+      <Choice value="digital_artifacts" hint="Digital manipulation artifacts"/>
+      <Choice value="paper_quality_variation" hint="Different paper qualities"/>
+    </Choices>
+    
+    <!-- Tamper Region Marking -->
+    <Rectangle name="tamper_region" toName="image" strokeWidth="3" 
+               strokeColor="#ff0000" fillOpacity="0.2"
+               visibleWhen="choice-selected" whenTagName="document_authenticity" 
+               whenChoiceValue="suspicious,tampered"
+               hint="Mark the suspicious/tampered regions"/>
+  </View>
+
+  <!-- Additional Notes -->
+  <View style="box-shadow: 2px 2px 5px #999; padding: 20px; margin-top: 20px; border-radius: 5px;">
+    <Header value="Additional Information"/>
+    
+    <TextArea name="notes" toName="text" 
+              placeholder="Any additional notes about this document (missing fields, special cases, etc.)"
+              maxSubmissions="1" rows="3"/>
+    
+    <Choices name="annotation_difficulty" toName="text" choice="single">
+      <Choice value="easy" hint="Straightforward to annotate"/>
+      <Choice value="moderate" hint="Some challenging aspects"/>
+      <Choice value="difficult" hint="Very challenging to annotate"/>
+    </Choices>
+  </View>
+</View>

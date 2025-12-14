@@ -1,0 +1,9 @@
+{
+  "start_time": 1759945148.134791,
+  "end_time": null,
+  "total_files": 3,
+  "successful_ingestions": 3,
+  "successful_ocr": 3,
+  "successful_extractions": 3,
+  "errors": []
+}

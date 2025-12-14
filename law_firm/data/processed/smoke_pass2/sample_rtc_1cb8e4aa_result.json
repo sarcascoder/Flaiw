@@ -1,0 +1,27 @@
+{
+  "file_id": "sample_rtc_1cb8e4aa",
+  "text": "\nRECORD OF RIGHTS IN LAND (RTC)\n\nSurvey Number: 456/7\nSub Division: 2A\nOwner Name: Rajesh Patel\nFather's Name: Suresh Patel\nArea: 2 Acres 15 Guntas\nClassification: Agricultural\nVillage: Nashik\nTaluka:\u2026",
+  "confidence": 1.0,
+  "engine": "pass_through",
+  "processing_time": 2.002716064453125e-05,
+  "document_metadata": {
+    "file_id": "sample_rtc_1cb8e4aa",
+    "original_filename": "sample_rtc.txt",
+    "file_path": "data/storage/raw/2025/10/08/sample_rtc_1cb8e4aa",
+    "file_size": 237,
+    "mime_type": "text/plain",
+    "file_hash": "1cb8e4aa2e992a3ed0f67c33cb2350d0f48547e1942c83bd9078e660f6d5ae81",
+    "upload_timestamp": "2025-10-08T17:39:08.137167",
+    "tenant": null,
+    "state": null,
+    "document_type": "rtc",
+    "pages": 1,
+    "language": null
+  },
+  "extracted_fields": {
+    "survey_number": "Mock Survey Number",
+    "owner_name": "Mock Owner Name"
+  },
+  "extraction_confidence": 0.8,
+  "ocr_text_path": "ocr_text/sample_rtc_1cb8e4aa.txt"
+}

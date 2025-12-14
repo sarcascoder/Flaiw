@@ -1,0 +1,127 @@
+# Storage Configuration (defaults to local-only; change to minio or s3 if needed)
+storage:
+  type: "local"  # Options: local, minio, s3
+  base_path: "data/storage"  # Used for local storage
+  # The following are only used if type=minio or s3
+  bucket: null
+  region: null
+  access_key: null
+  secret_key: null
+  endpoint: null  # For MinIO: http://localhost:9000
+
+# Database Configuration  
+database:
+  url: "postgresql://user:password@localhost:5432/legal_verification"
+  pool_size: 10
+  max_overflow: 20
+
+# OCR Configuration (3rd-party fallback disabled by default)
+ocr:
+  primary_engine: "tesseract"
+  fallback_engine: null  # Options: document_ai, textract (null keeps data local)
+  tesseract:
+    language: "eng+hin+mar+tam+guj"
+    config: "--oem 3 --psm 6"
+    dpi: 300
+  document_ai:
+    project_id: "your-gcp-project"
+    location: "us"
+    processor_id: "your-processor-id"
+  confidence_threshold: 0.7
+
+# ML Models Configuration
+models:
+  extraction:
+    model_name: "naver-clova-ix/donut-base-finetuned-cord-v2"
+    device: "cuda"  # Options: cuda, cpu, mps
+    batch_size: 4
+    max_length: 512
+  embedding:
+    model_name: "sentence-transformers/all-MiniLM-L6-v2"
+    dimensions: 384
+  
+# Document Types Configuration
+document_types:
+  - name: "sale_deed"
+    fields: ["seller_name", "buyer_name", "property_address", "sale_amount", "registration_date", "document_number"]
+    required_fields: ["seller_name", "buyer_name", "property_address"]
+  - name: "rtc"
+    fields: ["survey_number", "sub_division", "owner_name", "area", "classification", "village"]
+    required_fields: ["survey_number", "owner_name"]
+  - name: "encumbrance_certificate"
+    fields: ["property_details", "period_from", "period_to", "transactions", "issuing_office"]
+    required_fields: ["property_details", "period_from", "period_to"]
+
+# Government Registry Configuration
+registries:
+  maharashtra:
+    base_url: "https://igr.maharashtra.gov.in"
+    endpoints:
+      property_search: "/property/search"
+      document_verify: "/document/verify"
+    rate_limit: 100  # requests per minute
+    cache_ttl: 3600  # seconds
+    mode: "cache_only"  # cache_only | allow_network (cache_only = do not send client data)
+    cache_dir: "data/evidence_cache/maharashtra"
+  karnataka:
+    base_url: "https://landrecords.karnataka.gov.in"
+    endpoints:
+      bhoomi_search: "/bhoomi/search"
+      rtc_verify: "/rtc/verify"
+    rate_limit: 50
+    cache_ttl: 3600
+    mode: "cache_only"
+    cache_dir: "data/evidence_cache/karnataka"
+
+# Processing Configuration
+processing:
+  batch_size: 100
+  max_concurrent_jobs: 10
+  retry_attempts: 3
+  retry_delay: 5  # seconds
+  
+# Search Configuration
+search:
+  elasticsearch:
+    hosts: ["localhost:9200"]
+    index_prefix: "legal_docs"
+  vector_db:
+    type: "faiss"  # Options: faiss, milvus (local only)
+    dimensions: 384
+    index_type: "IVF"
+
+# Security Configuration
+security:
+  encryption_key: "${ENCRYPTION_KEY}"
+  jwt_secret: "${JWT_SECRET}"
+  allowed_origins: ["http://localhost:3000", "http://localhost:8080"]
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "json"
+  handlers:
+    - console
+    - file
+  file_path: "logs/application.log"
+
+# Monitoring Configuration
+monitoring:
+  enable_metrics: true
+  metrics_port: 8000
+  health_check_interval: 30
+
+# Active Learning Configuration
+active_learning:
+  uncertainty_threshold: 0.5
+  samples_per_batch: 100
+  retrain_interval: "weekly"  # Options: daily, weekly, monthly
+
+# Privacy & Data Egress Policy (strongly recommended to keep defaults)
+privacy:
+  outbound_network: false            # Block outbound network calls from pipeline by default
+  allowed_domains: ["localhost", "127.0.0.1"]  # Only local services allowed
+  redact_pii_in_logs: true           # Avoid logging PII or full OCR text
+  block_3rd_party_ocr: true          # Ensure fallback OCR engines are not used
+  transformers_offline: true         # Use HF/transformers in offline mode
+  huggingface_hub_offline: true      # Disable model hub network access

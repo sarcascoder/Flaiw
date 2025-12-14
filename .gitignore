@@ -1,0 +1,45 @@
+# General
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+*.log
+
+# Environments
+.env
+.env.*
+venv/
+.venv/
+ENV/
+
+# VS Code / IDE
+.vscode/
+.idea/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Build / Dist
+build/
+dist/
+
+# Node (if any frontend assets are built)
+node_modules/
+
+# Project-specific ignores
+outputs/
+law_firm/logs/
+law_firm/data/storage/raw/
+law_firm/data/processed/*/ocr_text/
+compliance_checklist/__pycache__/
+
+# Docker
+**/.dockerignore

@@ -1,0 +1,90 @@
+storage:
+  type: "local"
+  base_path: "data/storage"
+
+database:
+  url: "sqlite:///data/local.db"
+  pool_size: 5
+  max_overflow: 5
+
+ocr:
+  primary_engine: "tesseract"
+  fallback_engine: null
+  tesseract:
+    language: "eng+hin+mar+tam+guj"
+    config: "--oem 3 --psm 6"
+    dpi: 300
+  confidence_threshold: 0.7
+
+models:
+  extraction:
+    model_name: "naver-clova-ix/donut-base-finetuned-cord-v2"
+    device: "cpu"
+    batch_size: 2
+    max_length: 512
+  embedding:
+    model_name: "sentence-transformers/all-MiniLM-L6-v2"
+    dimensions: 384
+
+document_types:
+  - name: "sale_deed"
+    fields: ["seller_name", "buyer_name", "property_address", "sale_amount", "registration_date", "document_number"]
+    required_fields: ["seller_name", "buyer_name", "property_address"]
+
+registries:
+  maharashtra:
+    rate_limit: 100
+    cache_ttl: 3600
+    mode: "cache_only"
+    cache_dir: "data/evidence_cache/maharashtra"
+  karnataka:
+    rate_limit: 50
+    cache_ttl: 3600
+    mode: "cache_only"
+    cache_dir: "data/evidence_cache/karnataka"
+
+processing:
+  batch_size: 50
+  max_concurrent_jobs: 4
+  retry_attempts: 2
+  retry_delay: 5
+
+search:
+  elasticsearch:
+    hosts: ["localhost:9200"]
+    index_prefix: "legal_docs"
+  vector_db:
+    type: "faiss"
+    dimensions: 384
+    index_type: "IVF"
+
+security:
+  encryption_key: "dev"
+  jwt_secret: "dev"
+  allowed_origins: ["http://localhost:3000"]
+
+logging:
+  level: "INFO"
+  format: "json"
+  handlers:
+    - console
+    - file
+  file_path: "logs/application.log"
+
+monitoring:
+  enable_metrics: false
+  metrics_port: 8000
+  health_check_interval: 30
+
+active_learning:
+  uncertainty_threshold: 0.5
+  samples_per_batch: 50
+  retrain_interval: "weekly"
+
+privacy:
+  outbound_network: false
+  allowed_domains: ["localhost", "127.0.0.1"]
+  redact_pii_in_logs: true
+  block_3rd_party_ocr: true
+  transformers_offline: true
+  huggingface_hub_offline: true

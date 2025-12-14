@@ -1,0 +1,47 @@
+version: 1
+defaults:
+  timeout: 10
+  max_chars: 20000
+
+playbooks:
+  sale_deed:
+    maharashtra:
+      - name: sro_search
+        domain: igrmaharashtra.gov.in
+        url_template: "https://igrmaharashtra.gov.in/Search?doc={{document_number}}&year={{registration_year}}"
+        expects:
+          any_contains:
+            - "{{document_number}}"
+            - "Registered"
+    karnataka:
+      - name: kaveri_online
+        domain: kaverionline.karnataka.gov.in
+        url_template: "https://kaverionline.karnataka.gov.in/DocumentSearch?doc={{document_number}}&year={{registration_year}}"
+        expects:
+          any_contains:
+            - "{{document_number}}"
+            - "Registered"
+
+  rtc:
+    karnataka:
+      - name: landrecords
+        domain: landrecords.karnataka.gov.in
+        url_template: "https://landrecords.karnataka.gov.in/RTCView?survey={{survey_number}}"
+        expects:
+          any_contains:
+            - "RTC"
+            - "{{survey_number}}"
+
+  encumbrance_certificate:
+    karnataka:
+      - name: kaveri_ec
+        domain: kaverionline.karnataka.gov.in
+        url_template: "https://kaverionline.karnataka.gov.in/ECSearch?survey={{survey_number}}&from={{period_from}}&to={{period_to}}"
+        expects:
+          any_contains:
+            - "Encumbrance"
+            - "{{survey_number}}"
+
+notes:
+  - These are examples; parameters vary by state and portal. You may need account/login or captcha in real portals; those are out of scope for automated scraping.
+  - Only domains you add to ALLOWED_DOMAINS will be fetched. The app never sends your document text to these sites; only minimal query parameters are used.

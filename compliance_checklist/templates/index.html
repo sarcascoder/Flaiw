@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compliance Assistant</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <h1 class="headline">Where should we begin?</h1>
+      <form id="ask-form" class="askbar" autocomplete="off">
+        <button type="button" class="icon left" title="New">+</button>
+        <input id="query" name="query" placeholder="Ask anything" />
+        <button id="submit" class="icon right" title="Ask" type="submit">➤</button>
+      </form>
+
+      <div id="actsWrap" class="acts-wrap hidden">
+        <div class="acts-title">Acts suggested <small id="actsMeta" class="muted"></small></div>
+        <div id="actsChips" class="chips"></div>
+        <details id="actsRawBlock" class="acts-raw" style="margin-top:8px;">
+          <summary>Show raw model text</summary>
+          <pre id="actsRaw" class="mono"></pre>
+        </details>
+      </div>
+
+      <div id="firstActsWrap" class="acts-wrap hidden" style="margin-top:8px;">
+        <div class="acts-title">First model hit (Acts)</div>
+        <div id="firstActsChips" class="chips"></div>
+      </div>
+
+      <div id="status" class="status hidden">Processing…</div>
+
+      <section id="results" class="results hidden">
+        <h2>Documents required</h2>
+        <ul id="doc-list" class="doc-list"></ul>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+  </html>
